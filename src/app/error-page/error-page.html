@@ -1,0 +1,30 @@
+<div class="belt" [class.paused]="paused()">
+  <svg viewBox="0 0 320 120" aria-hidden="true">
+    <path class="slats" d="M-40 100h400" />
+    <path class="edge" d="M0 88h320M0 112h320" />
+    <g class="suitcase">
+      <path class="handle" d="M-11 34V22h22v12" />
+      <rect x="-32" y="34" width="64" height="48" rx="7" />
+      <path class="strap" d="M-16 34v48M16 34v48" />
+      <circle cx="-20" cy="84" r="4" />
+      <circle cx="20" cy="84" r="4" />
+    </g>
+  </svg>
+  <button type="button" [attr.aria-pressed]="paused()" (click)="paused.set(!paused())">
+    Pause animation
+  </button>
+</div>
+
+@if (notFound()) {
+  <h1 appPageHeading>We can’t find that page</h1>
+  <p class="lead">
+    The address may be mistyped or out of date. Your flight details aren’t affected.
+  </p>
+  <a class="button" routerLink="/flight">Go to my flight</a>
+} @else {
+  <h1 appPageHeading>That page didn’t load</h1>
+  <p class="lead">
+    Check your internet connection, then try again. What you typed is still saved in this tab.
+  </p>
+  <button type="button" class="button" (click)="reload()">Try again</button>
+}

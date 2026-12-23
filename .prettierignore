@@ -1,0 +1,6 @@
+dist
+.angular
+functions/lib
+package-lock.json
+test-results
+playwright-report

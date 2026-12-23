@@ -1,0 +1,28 @@
+.back {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--inside);
+  min-height: var(--thumb);
+  margin-block: calc(-1 * var(--card));
+  /* The arrow's point lines up with the text below it, not the empty space around it. */
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Keeps its space, so nothing jumps when sending starts. */
+.back.unavailable {
+  visibility: hidden;
+}
+
+.sending {
+  min-height: 1.5em;
+  margin: calc(var(--inside) - var(--between)) 0 0;
+  text-align: center;
+  color: var(--ink-soft);
+}

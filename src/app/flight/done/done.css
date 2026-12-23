@@ -1,0 +1,26 @@
+.tick {
+  margin-bottom: calc(var(--card) - var(--between));
+  animation: pop 350ms 150ms var(--ease-out) backwards;
+}
+
+.tick path {
+  animation: draw 350ms 400ms var(--ease-out) backwards;
+}
+
+section {
+  display: grid;
+  justify-items: start;
+  gap: var(--inside);
+}
+
+section p {
+  margin: 0 0 var(--inside);
+}
+
+ul {
+  display: grid;
+  gap: var(--inside);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

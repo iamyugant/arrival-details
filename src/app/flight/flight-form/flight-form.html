@@ -1,0 +1,195 @@
+<h1 appPageHeading>
+  {{ isUpdate ? 'Update your flight' : isAnother ? 'Add another flight' : 'Your arrival flight' }}
+</h1>
+<p class="lead">
+  @if (isUpdate) {
+    This sends a new version of your details to the resort.
+  } @else if (isAnother) {
+    Tell us about the other flight. You’ve already sent the details for {{ alreadySent }}.
+  } @else {
+    Enter the flight you arrive on, so the resort can pick you up.
+  }
+</p>
+
+<div class="so-far">
+  <app-progress-bar [progress]="completed() / required" />
+  <p>
+    @if (completed() === required) {
+      Ready to check
+    } @else {
+      {{ completed() }} of {{ required }} filled in
+    }
+  </p>
+</div>
+
+<form
+  #formElement
+  appSteadyButtons
+  [formGroup]="form"
+  (ngSubmit)="reviewDetails(formElement)"
+  novalidate
+>
+  <div class="group" role="group" aria-labelledby="group-flight">
+    <h2 id="group-flight">Your flight</h2>
+    <div class="pair">
+      <app-field
+        label="Flight number"
+        icon="plane"
+        [complete]="form.controls.flightNumber.valid"
+        hint="For example, BA 2490"
+        [control]="form.controls.flightNumber"
+        [showError]="submitted()"
+      >
+        <input
+          appFieldControl
+          class="short"
+          type="text"
+          formControlName="flightNumber"
+          autocomplete="off"
+          autocapitalize="characters"
+          autocorrect="off"
+          spellcheck="false"
+        />
+      </app-field>
+
+      <app-field
+        label="Airline"
+        icon="airline"
+        [hint]="airlineWasFilled() ? 'Filled in for you' : 'Pick one or type yours'"
+        [complete]="form.controls.airline.valid"
+        [control]="form.controls.airline"
+        [showError]="submitted()"
+      >
+        <input
+          appFieldControl
+          type="text"
+          dir="auto"
+          [class.just-filled]="airlineWasFilled()"
+          formControlName="airline"
+          autocomplete="off"
+          list="airlines"
+          spellcheck="false"
+        />
+        <datalist id="airlines">
+          @for (name of airlineNames; track name) {
+            <option [value]="name"></option>
+          }
+        </datalist>
+        <p appFieldNote class="note" role="status">
+          @if (mismatch(); as message) {
+            {{ message }}
+          }
+        </p>
+      </app-field>
+    </div>
+  </div>
+
+  <div class="group" role="group" aria-labelledby="group-landing">
+    <h2 id="group-landing">When you land (local time)</h2>
+    <div class="pair">
+      <app-field
+        label="Arrival date"
+        icon="calendar"
+        [complete]="form.controls.arrivalDate.valid"
+        [control]="form.controls.arrivalDate"
+        [showError]="submitted()"
+      >
+        <input
+          appFieldControl
+          class="medium"
+          type="date"
+          formControlName="arrivalDate"
+          [min]="earliestDate"
+          [max]="latestDate"
+        />
+        <p appFieldNote class="note" role="status">
+          @if (dateInWords(); as date) {
+            {{ date }}
+          }
+        </p>
+      </app-field>
+
+      <app-field
+        label="Arrival time"
+        icon="clock"
+        [complete]="form.controls.arrivalTime.valid"
+        [control]="form.controls.arrivalTime"
+        [showError]="submitted()"
+      >
+        <input appFieldControl class="medium" type="time" formControlName="arrivalTime" />
+        <p appFieldNote class="note" role="status">
+          @if (landsOvernight()) {
+            That’s early morning. Check the date is the day you land, not the day you leave.
+          }
+        </p>
+      </app-field>
+    </div>
+  </div>
+
+  <div class="group" role="group" aria-labelledby="group-guests">
+    <h2 id="group-guests">Your group</h2>
+    <app-field
+      label="Number of guests"
+      icon="guests"
+      [complete]="form.controls.numOfGuests.valid"
+      hint="Include children"
+      [control]="form.controls.numOfGuests"
+      [showError]="submitted()"
+    >
+      <div class="stepper">
+        <button
+          type="button"
+          class="step"
+          aria-label="One guest fewer"
+          (click)="changeGuests(-1, guests)"
+        >
+          <app-icon name="minus" />
+        </button>
+        <input
+          #guests
+          appFieldControl
+          type="number"
+          inputmode="numeric"
+          formControlName="numOfGuests"
+          step="1"
+          min="1"
+          [max]="limits.maxGuests"
+        />
+        <button
+          type="button"
+          class="step"
+          aria-label="One guest more"
+          (click)="changeGuests(1, guests)"
+        >
+          <app-icon name="plus" />
+        </button>
+      </div>
+    </app-field>
+
+    <details [open]="showComments">
+      <summary>
+        <app-icon name="plus" />Add a comment, such as a wheelchair or large luggage
+      </summary>
+      <app-field
+        label="Comments"
+        icon="comment"
+        [optional]="true"
+        [control]="form.controls.comments"
+        [showError]="submitted()"
+      >
+        <textarea appFieldControl dir="auto" rows="3" formControlName="comments"></textarea>
+        <p appFieldNote class="count" aria-hidden="true">
+          {{ commentsUsed() }} of {{ limits.commentsLength }} characters
+        </p>
+        <p appFieldNote class="visually-hidden" role="status">
+          {{ commentsLeft() }}
+        </p>
+      </app-field>
+    </details>
+  </div>
+
+  <p class="missing" id="missing">
+    {{ missing().length ? 'Still needed: ' + missing().join(', ') : 'Nothing is missing' }}
+  </p>
+  <button type="submit" class="button" aria-describedby="missing">Check my details</button>
+</form>

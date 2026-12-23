@@ -1,0 +1,49 @@
+{
+  "name": "arrival-details",
+  "version": "0.0.0",
+  "scripts": {
+    "local": "node tools/local.mjs",
+    "start": "ng serve",
+    "setup": "node tools/setup-local.mjs",
+    "backend": "npm --prefix functions run build && firebase emulators:exec --only auth,functions --project demo-arrival-details \"node tools/local-backend.mjs\"",
+    "build": "ng build",
+    "lint": "ng lint",
+    "format": "prettier --write .",
+    "test": "ng test --watch=false && npm --prefix functions test",
+    "e2e": "playwright test"
+  },
+  "private": true,
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "firebase": "^13.5.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "angular-eslint": "22.9.0",
+    "eslint": "^10.17.0",
+    "firebase-tools": "^15.40.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "8.73.0",
+    "vitest": "^5.0.0"
+  }
+}

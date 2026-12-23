@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Arrival Details</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Tell the resort when you land, so they can arrange your airport pickup."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      /* The page's outline, shown until the app has downloaded. Angular replaces it. */
+      .outline {
+        display: grid;
+        grid-template: 64px clamp(9rem, min(38vw, 40svh), 20rem) auto / 1fr;
+      }
+      .outline::before {
+        content: '';
+        grid-row: 2;
+        background: #a5afb3;
+      }
+      .outline p {
+        grid-row: 3;
+        width: min(32rem, 100% - 48px);
+        height: 9rem;
+        margin: 24px auto;
+        overflow: hidden;
+        color: transparent;
+        background: repeating-linear-gradient(#dcedf0 0 2rem, transparent 0 3.25rem);
+        animation: waiting 900ms ease-in-out infinite alternate;
+      }
+      @keyframes waiting {
+        to {
+          opacity: 0.4;
+        }
+      }
+      @media (width >= 56em) {
+        .outline {
+          grid-template: 80px 1fr / 42fr 58fr;
+          height: 100dvh;
+        }
+        .outline::before {
+          grid-area: 1 / 1 / 3 / 2;
+        }
+        .outline p {
+          grid-area: 2 / 2;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .outline p {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <app-root>
+      <div class="outline"><p>Loading</p></div>
+    </app-root>
+    <noscript>Please turn on JavaScript to send your flight details.</noscript>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<dl>
+  @for (row of rows(); track row.field) {
+    <div class="row" [class.large]="row.large">
+      <dt>{{ row.label }}</dt>
+      <dd dir="auto">{{ row.value }}</dd>
+      @if (editable()) {
+        <dd class="change">
+          <a routerLink="/flight" [fragment]="row.field">
+            Change<span class="visually-hidden"> {{ row.label.toLowerCase() }}</span>
+          </a>
+        </dd>
+      } @else if (sent() && row.field === 'flightNumber') {
+        <dd class="stamp" aria-hidden="true">Sent</dd>
+      }
+    </div>
+  }
+</dl>

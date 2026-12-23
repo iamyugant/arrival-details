@@ -1,0 +1,17 @@
+<picture>
+  <source type="image/avif" media="(width >= 56em)" srcset="photos/van-tall.avif" />
+  <source type="image/avif" srcset="photos/van-wide.avif" />
+  <img src="photos/van.webp" alt="" [class.shown]="vanLoaded()" (load)="vanLoaded.set(true)" />
+</picture>
+@if (arrivingNext() || arrived()) {
+  <picture>
+    <source type="image/avif" media="(width >= 56em)" srcset="photos/palms-tall.avif" />
+    <source type="image/avif" srcset="photos/palms-wide.avif" />
+    <img
+      src="photos/palms.webp"
+      alt=""
+      [class.shown]="arrived() && palmsLoaded()"
+      (load)="palmsLoaded.set(true)"
+    />
+  </picture>
+}

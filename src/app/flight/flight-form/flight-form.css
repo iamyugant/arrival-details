@@ -1,0 +1,225 @@
+/* Three short groups are easier to take in than one long list. */
+.group {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--between);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* An error under one field leaves the box beside it where it is. */
+  align-items: start;
+  gap: var(--between);
+}
+
+.group + .group {
+  padding-top: var(--between);
+  border-top: 1px solid var(--line);
+}
+
+.group h2 {
+  margin-bottom: calc(var(--card) - var(--between));
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--inside);
+  min-height: var(--thumb);
+  color: var(--accent-ink);
+  font-weight: 600;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary app-icon {
+  transition: rotate 200ms var(--ease-out);
+}
+
+/* The plus turns into a cross. */
+[open] summary app-icon {
+  rotate: 45deg;
+}
+
+details app-field {
+  padding-top: var(--inside);
+}
+
+/* The browser opens and closes it. Newer ones can also let it grow. */
+@media (prefers-reduced-motion: no-preference) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    overflow-clip-margin: var(--inside);
+    transition:
+      height 250ms var(--ease-out),
+      content-visibility 250ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+.missing {
+  margin: 0 0 calc(var(--inside) - var(--between));
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Stays in view on a phone, where the form is longer than the screen. */
+.so-far {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--card);
+  margin-block: calc(-1 * var(--inside));
+  padding-block: var(--inside);
+}
+
+/* The form blurs and fades away under the bar instead of being cut off by it. */
+.so-far::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--between)) calc(-1 * var(--card));
+  background: rgb(255 255 255 / 80%);
+  backdrop-filter: blur(16px) saturate(180%);
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) or (prefers-contrast: more) {
+  .so-far::before {
+    bottom: 0;
+    background: var(--surface);
+    backdrop-filter: none;
+    mask-image: none;
+  }
+}
+
+@media (width >= 56em) {
+  .so-far {
+    position: static;
+  }
+
+  .so-far::before {
+    content: none;
+  }
+}
+
+.so-far p {
+  /* Wide enough for every step, so the bar keeps its length. */
+  min-width: 7.5em;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.short {
+  max-width: 12rem;
+  text-transform: uppercase;
+}
+
+/* Draws the eye to an answer the guest didn't type, so they can check it. */
+.just-filled {
+  animation: just-filled 1200ms ease-out;
+}
+
+@keyframes just-filled {
+  from {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+}
+
+.medium {
+  max-width: 14rem;
+}
+
+/* Side by side where there's room. Larger text needs more of it, so this measures in rem. */
+@container (width >= 26rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pair .control {
+    max-width: none;
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--accent-ink);
+  animation: drop-down 200ms var(--ease-out);
+}
+
+.note:empty {
+  display: none;
+}
+
+.stepper {
+  display: flex;
+  gap: var(--inside);
+}
+
+.stepper input {
+  flex: 0 1 5rem;
+  min-width: 0;
+  text-align: center;
+  appearance: textfield;
+}
+
+.stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--thumb);
+  height: var(--thumb);
+  padding: 0;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-ink);
+  transition:
+    background-color 120ms,
+    transform 160ms var(--ease-out);
+}
+
+.step:active {
+  opacity: 1;
+  transform: scale(0.95);
+  transition-duration: 60ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step:hover {
+    background: var(--accent-soft);
+  }
+}
+
+.count {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-soft);
+}

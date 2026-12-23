@@ -1,0 +1,21 @@
+/* The average colour of the photo fills the space until the photo arrives, so nothing jumps. */
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #a5afb3;
+}
+
+img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+.shown {
+  opacity: 1;
+}

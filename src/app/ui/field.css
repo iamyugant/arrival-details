@@ -1,0 +1,76 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--inside);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: var(--inside);
+  font-weight: 650;
+}
+
+app-icon {
+  color: var(--accent);
+}
+
+.tick {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-left: auto;
+}
+
+/* Ticks for answers that were already there stay still. */
+:host(.was-incomplete) .tick {
+  animation: pop 250ms var(--ease-out);
+}
+
+:host(.was-incomplete) .tick path {
+  animation: draw 250ms 120ms var(--ease-out) backwards;
+}
+
+.tick circle {
+  fill: var(--done);
+}
+
+.tick path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.error {
+  animation: drop-down 200ms var(--ease-out);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9375rem;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+}
+
+.error {
+  display: flex;
+  gap: var(--inside);
+  margin: 0;
+  font-weight: 600;
+  color: var(--problem);
+}
+
+.error svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2em;
+}

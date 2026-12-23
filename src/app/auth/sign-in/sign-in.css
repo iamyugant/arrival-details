@@ -1,0 +1,50 @@
+.google {
+  width: 100%;
+}
+
+.google svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--card);
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-right: var(--thumb);
+}
+
+/* Edge adds an eye of its own. */
+.password input::-ms-reveal {
+  display: none;
+}
+
+.password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--thumb);
+  padding: 0;
+  border: 0;
+  border-radius: var(--inside);
+  background: none;
+  color: var(--ink-soft);
+}

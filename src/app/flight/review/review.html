@@ -1,0 +1,32 @@
+<button type="button" class="back" [class.unavailable]="sending()" (click)="location.back()">
+  <app-icon name="back" />
+  Back
+</button>
+<h1 appPageHeading>Is this right?</h1>
+<p class="lead">
+  The resort plans your pickup from these details. You’re not finished until you send them.
+</p>
+
+@if (details(); as flight) {
+  <app-flight-ticket [details]="flight" [editable]="!sending()" />
+}
+
+<button type="button" class="button" [attr.aria-disabled]="sending()" (click)="send()">
+  @if (sending()) {
+    <span class="spinner"></span>
+  }
+  {{ sending() ? 'Sending…' : problem() ? 'Try again' : 'Send to the resort' }}
+</button>
+<!-- Below the button, so the button stays where it was pressed. -->
+@if (problem(); as message) {
+  <app-notice tone="problem">{{ message }}</app-notice>
+}
+<p class="sending" role="status">
+  {{
+    stillWorking()
+      ? 'Still working. Please keep this page open.'
+      : sending()
+        ? 'Sending your details'
+        : ''
+  }}
+</p>

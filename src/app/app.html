@@ -1,0 +1,19 @@
+<header>
+  <p class="brand">
+    <app-icon name="plane" />
+    Arrival Details
+  </p>
+  @if (auth.account(); as account) {
+    <div class="account">
+      <span class="email" [title]="account.email">{{ account.email }}</span>
+      <button type="button" (click)="signOut()">Sign out</button>
+    </div>
+  }
+</header>
+<app-photo />
+<main>
+  @if (step(); as current) {
+    <app-steps [current]="current" />
+  }
+  <router-outlet />
+</main>

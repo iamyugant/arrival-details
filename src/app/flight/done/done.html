@@ -1,0 +1,48 @@
+<svg class="tick" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
+  <circle cx="24" cy="24" r="24" fill="var(--done)" />
+  <path
+    d="m14 25 7 7 14-15"
+    fill="none"
+    stroke="#fff"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    pathLength="1"
+    stroke-dasharray="1"
+  />
+</svg>
+<h1 appPageHeading>You’re all done</h1>
+<p class="lead">
+  Your flight details are with the resort. There’s nothing else to do, so you can close this page.
+</p>
+
+@if (details(); as flight) {
+  <app-flight-ticket [details]="flight" [sent]="true" />
+  @if (earlier().length) {
+    <section>
+      <h2>Also sent</h2>
+      <ul>
+        @for (other of earlier(); track $index) {
+          <li>{{ other }}</li>
+        }
+      </ul>
+    </section>
+  }
+  <app-copy-button label="Copy these details" [text]="detailsAsText()" />
+}
+
+<section>
+  <h2>Did your flight change?</h2>
+  <p>Send the new details and the resort will have your latest flight.</p>
+  <button type="button" class="button button-quiet" (click)="updateFlight()">
+    Update my flight
+  </button>
+</section>
+
+<section>
+  <h2>Is anyone landing on another flight?</h2>
+  <p>Send those details too, so the resort knows about every flight.</p>
+  <button type="button" class="button button-quiet" (click)="addFlight()">
+    Add another flight
+  </button>
+</section>

@@ -1,0 +1,89 @@
+/* A suitcase going round a baggage belt. */
+.belt {
+  display: grid;
+  gap: var(--inside);
+  justify-items: end;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--accent-soft);
+}
+
+.edge,
+.slats {
+  fill: none;
+  stroke: var(--control-line);
+}
+
+.edge {
+  stroke-width: 2;
+}
+
+.slats {
+  stroke-width: 22;
+  stroke-dasharray: 2 18;
+  animation: roll 500ms linear infinite;
+}
+
+.suitcase {
+  fill: var(--accent);
+  animation: ride 10s linear infinite;
+}
+
+.suitcase circle {
+  fill: var(--ink);
+}
+
+.handle,
+.strap {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 4;
+}
+
+.paused * {
+  animation-play-state: paused;
+}
+
+.belt button {
+  min-height: var(--thumb);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(20px);
+  }
+}
+
+/* 40 units a second, the same speed as the belt. The far ends are out of sight. */
+@keyframes ride {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(360px);
+  }
+}
+
+/* The suitcase waits in the middle, and there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .suitcase {
+    transform: translateX(160px);
+  }
+
+  .belt button {
+    display: none;
+  }
+}
