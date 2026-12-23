@@ -5,6 +5,8 @@ staff check them first, so the app has to catch mistakes itself.
 
 Built with Angular 22, Firebase Authentication, Firebase Hosting and one Cloud Function.
 
+**Live app:** <https://arrival-details.web.app>
+
 ## How it works
 
 ```
